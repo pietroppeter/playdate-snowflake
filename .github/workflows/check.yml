@@ -9,9 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: jiro4989/setup-nim-action@v2
-        with:
-          nim-version: 2.4.x
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      # Nim from the GitHub nightlies: nim-lang.org did not answer when this was written
+      - name: Install Nim 2.4
+        run: |
+          curl -sSfL --retry 6 --retry-delay 15 --retry-all-errors -o nim.tar.xz \
+            https://github.com/nim-lang/nightlies/releases/download/latest-version-2-4/linux_x64.tar.xz
+          mkdir -p "$HOME/nim" && tar -xf nim.tar.xz -C "$HOME/nim" --strip-components=1 && rm nim.tar.xz
+          echo "$HOME/nim/bin" >> "$GITHUB_PATH"
       - run: nimble install -y nimarray
       - run: nim c -r --skipParentCfg tests/check.nim
