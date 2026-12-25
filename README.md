@@ -1,1 +1,54 @@
 # playdate-snowflake
+
+A snow crystal that grows as you turn the crank of a [Playdate](https://play.date), computed on the console by
+[nimarray](https://github.com/pietroppeter/nimarray), an array library for Nim. The game is called Snowflake.
+
+The article [A snowflake with a crank](https://pietroppeter.github.io/nimarray/devlog/a-snowflake-with-a-crank/) tells how
+it was made, and has the same crystal to play with in the page.
+
+## Playing
+
+- **Crank**: grow the crystal. With the crank docked it grows by itself.
+- **Left, right**: another name. Every name has its own weather, so its own crystal.
+- **A**: a name nobody typed.
+- **B, held**: see the water in the air.
+
+The screen shows how many steps the crystal has grown and how many milliseconds the last step took.
+
+## How it works
+
+Each crystal is the model of Clifford Reiter's *A Local Cellular Model for Snow Crystal Growth* (2005): a hexagonal grid
+of cells of water, where ice holds its water and the rest spreads to its neighbours. A step is a handful of array
+operations in `float32` (`src/crystal.nim`); `src/screen.nim` turns the water into the one-bit pixels of the screen
+with an ordered dither. `src/snowflake.nim` is the game: the crank, the buttons and the frame.
+
+## Building
+
+On a Mac, with the [Playdate SDK](https://play.date/dev/), Nim 2.4 or later, and two packages:
+
+```sh
+nimble install nimarray playdate
+sh build.sh
+```
+
+`playdate` is [playdate-nim](https://github.com/samdze/playdate-nim), the Nim bindings of the SDK. The script builds
+`Snowflake.pdx` for the Simulator and for the console, and `Snowflake.pdx.zip` to sideload from
+[play.date/account/sideload](https://play.date/account/sideload/).
+
+One trap: playdate-nim's build for the Simulator turns on the checks that stop a program at an infinity or a NaN, and
+nimarray uses an infinity on purpose. `config.nims` turns the two checks off.
+
+## Checking
+
+`tests/check.nim` grows twelve crystals and compares each with NumPy's (`tests/expected.nim`, written by
+`tests/numpy_crystals.py`): the steps, the cells of ice and the sum of all the water, to the last bit. It needs no SDK:
+
+```sh
+nim c -r --skipProjCfg tests/check.nim
+```
+
+## Status
+
+It runs in the Simulator (5 ms a step on a Mac). It has not been timed on a real console yet.
+
+This is an independent project, not affiliated with Panic. MIT licence.

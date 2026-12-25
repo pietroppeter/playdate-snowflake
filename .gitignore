@@ -1,0 +1,6 @@
+# what a build leaves
+game.map
+source/pdex.*
+*.pdx
+*.pdx.zip
+snowflake
