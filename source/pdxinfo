@@ -1,0 +1,6 @@
+name=Snowflake
+author=Pietro Peterlongo
+description=Turn the crank and grow a snow crystal
+bundleID=io.github.pietroppeter.snowflake
+version=0.1.0
+buildNumber=1
