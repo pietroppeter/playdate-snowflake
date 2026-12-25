@@ -1,0 +1,17 @@
+# Grows the twelve crystals and compares them with NumPy's. It needs nimarray and no Playdate SDK.
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: 2.4.x
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: nimble install -y nimarray
+      - run: nim c -r --skipParentCfg tests/check.nim

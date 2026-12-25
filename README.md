@@ -41,10 +41,10 @@ nimarray uses an infinity on purpose. `config.nims` turns the two checks off.
 ## Checking
 
 `tests/check.nim` grows twelve crystals and compares each with NumPy's (`tests/expected.nim`, written by
-`tests/numpy_crystals.py`): the steps, the cells of ice and the sum of all the water, to the last bit. It needs no SDK:
+`tests/numpy_crystals.py`): the steps, the cells of ice and the sum of all the water, to the last bit. CI runs it on every push. It needs nimarray and no SDK (`--skipParentCfg` leaves out `config.nims`, which asks for it):
 
 ```sh
-nim c -r --skipProjCfg tests/check.nim
+nim c -r --skipParentCfg tests/check.nim
 ```
 
 ## Status

@@ -4,3 +4,4 @@ source/pdex.*
 *.pdx
 *.pdx.zip
 snowflake
+tests/check
