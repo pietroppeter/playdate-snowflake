@@ -1,5 +1,5 @@
 # Builds Snowflake.pdx, for the Simulator and for the console, on a Mac. It needs the Playdate SDK (PLAYDATE_SDK_PATH, or
-# ~/Developer/PlaydateSDK), Nim 2.4 or later, and the packages nimarray and playdate (`nimble install nimarray playdate`).
+# ~/Developer/PlaydateSDK), Nim 2.4 or later, and the packages narry and playdate (`nimble install narry playdate`).
 set -e
 cd "$(dirname "$0")"
 sdk="${PLAYDATE_SDK_PATH:-$HOME/Developer/PlaydateSDK}"

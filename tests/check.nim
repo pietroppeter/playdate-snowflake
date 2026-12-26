@@ -1,6 +1,6 @@
 ## Checks crystal.nim beside NumPy (expected.nim): the steps, the tiles of ice and the sum of all the water, to the last bit, in
 ## float32 and in float64. The post runs it when the page is built; it is also run with `nim js` and on the emulated processor.
-import nimarray
+import narry
 import ../src/crystal, expected
 
 proc checkCrystals*(count = numpyCrystals.len): string {.raises: ArrayError.} =

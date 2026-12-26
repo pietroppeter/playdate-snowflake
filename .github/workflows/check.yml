@@ -1,9 +1,10 @@
-# Grows the twelve crystals and compares them with NumPy's. It needs nimarray and no Playdate SDK.
+# Grows the twelve crystals and compares them with NumPy's. It needs narry and no Playdate SDK.
 name: Check
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:   # to run it again by hand, such as when a package has moved
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -16,5 +17,5 @@ jobs:
             https://github.com/nim-lang/nightlies/releases/download/latest-version-2-4/linux_x64.tar.xz
           mkdir -p "$HOME/nim" && tar -xf nim.tar.xz -C "$HOME/nim" --strip-components=1 && rm nim.tar.xz
           echo "$HOME/nim/bin" >> "$GITHUB_PATH"
-      - run: nimble install -y nimarray
+      - run: nimble install -y narry
       - run: nim c -r --skipParentCfg tests/check.nim

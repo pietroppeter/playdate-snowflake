@@ -1,9 +1,9 @@
 # playdate-snowflake
 
 A snow crystal that grows as you turn the crank of a [Playdate](https://play.date), computed on the console by
-[nimarray](https://github.com/pietroppeter/nimarray), an array library for Nim. The game is called Snowflake.
+[narry](https://github.com/pietroppeter/narry), an array library for Nim. The game is called Snowflake.
 
-The article [A snowflake with a crank](https://pietroppeter.github.io/nimarray/devlog/a-snowflake-with-a-crank/) tells how
+The article [A snowflake with a crank](https://pietroppeter.github.io/narry/devlog/a-snowflake-with-a-crank/) tells how
 it was made, and has the same crystal to play with in the page.
 
 ## Playing
@@ -27,7 +27,7 @@ with an ordered dither. `src/snowflake.nim` is the game: the crank, the buttons 
 On a Mac, with the [Playdate SDK](https://play.date/dev/), Nim 2.4 or later, and two packages:
 
 ```sh
-nimble install nimarray playdate
+nimble install narry playdate
 sh build.sh
 ```
 
@@ -36,12 +36,12 @@ sh build.sh
 [play.date/account/sideload](https://play.date/account/sideload/).
 
 One trap: playdate-nim's build for the Simulator turns on the checks that stop a program at an infinity or a NaN, and
-nimarray uses an infinity on purpose. `config.nims` turns the two checks off.
+narry uses an infinity on purpose. `config.nims` turns the two checks off.
 
 ## Checking
 
 `tests/check.nim` grows twelve crystals and compares each with NumPy's (`tests/expected.nim`, written by
-`tests/numpy_crystals.py`): the steps, the cells of ice and the sum of all the water, to the last bit. CI runs it on every push. It needs nimarray and no SDK (`--skipParentCfg` leaves out `config.nims`, which asks for it):
+`tests/numpy_crystals.py`): the steps, the cells of ice and the sum of all the water, to the last bit. CI runs it on every push. It needs narry and no SDK (`--skipParentCfg` leaves out `config.nims`, which asks for it):
 
 ```sh
 nim c -r --skipParentCfg tests/check.nim

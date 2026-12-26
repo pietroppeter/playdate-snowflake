@@ -1,8 +1,8 @@
 ## What NumPy 2.5.5 grows from the names below: written by numpy_crystals.py.
 type Expected* = tuple[name, dtype: string, steps, ice: int, water: float]
 const numpyCrystals*: seq[Expected] = @[
-  (name: "nimarray", dtype: "float32", steps: 650, ice: 2659, water: 7608.412109375),
-  (name: "nimarray", dtype: "float64", steps: 650, ice: 2659, water: 7608.409928938553),
+  (name: "narry", dtype: "float32", steps: 510, ice: 2971, water: 8254.1591796875),
+  (name: "narry", dtype: "float64", steps: 510, ice: 2971, water: 8254.160026931066),
   (name: "Nim", dtype: "float32", steps: 1155, ice: 2671, water: 8606.443359375),
   (name: "Nim", dtype: "float64", steps: 1155, ice: 2671, water: 8606.452182659543),
   (name: "Nimony", dtype: "float32", steps: 645, ice: 2491, water: 8055.34130859375),

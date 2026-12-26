@@ -1,6 +1,6 @@
 ## A crystal as pixels of one bit. The screen is a Playdate's: 400 by 240, a row of it 52 bytes, and a bit that is set
 ## is white. There is no console here, only a row of bytes, so the page and the tests paint with the same code.
-import nimarray
+import narry
 import crystal
 
 const
