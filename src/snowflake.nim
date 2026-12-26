@@ -1,15 +1,15 @@
-## A snow crystal that grows as you turn the crank of a Playdate, computed by nimarray on the console.
+## A snow crystal that grows as you turn the crank of a Playdate, computed by narry on the console.
 ##
 ## crank: grow the crystal (it grows by itself while the crank is docked) - left, right: another name
 ## A: a name nobody typed - B, held: see the water in the air
 import playdate/api
-import nimarray
+import narry
 import crystal, screen
 
 const
   edge = 60                    ## the size of the release post's crystals
   degreesPerStep = 6.0
-  names = ["nimarray", "Nim", "Nimony", "NumPy", "SciNim", "Pietro"]
+  names = ["narry", "Nim", "Nimony", "NumPy", "SciNim", "Pietro"]
   starts = ["ne", "fio", "kri", "sno", "al", "bri", "mi", "la", "zu", "ge"]
   ends = ["ve", "cco", "sta", "wy", "ba", "na", "lo", "ra", "mi", "lu"]
 
@@ -75,13 +75,13 @@ proc update(): int =
     turn()
     result = 1
   except ArrayError as e:
-    playdate.system.logToConsole("nimarray: " & e.msg)
+    playdate.system.logToConsole("narry: " & e.msg)
 
 proc handler(event: PDSystemEvent; keycode: uint) {.raises: [].} =
   if event == kEventInit:
     playdate.display.setRefreshRate(30)
     try: plant(names[0])
-    except ArrayError as e: playdate.system.logToConsole("nimarray: " & e.msg)
+    except ArrayError as e: playdate.system.logToConsole("narry: " & e.msg)
     playdate.system.setUpdateCallback(update)
 
 initSDK()

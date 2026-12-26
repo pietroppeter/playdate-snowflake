@@ -1,7 +1,7 @@
 ## A snow crystal for a small screen and a small processor: the model of Clifford Reiter's "A Local Cellular Model for
-## Snow Crystal Growth" (2005), as the post nimarray 0.1 has it, with the dtype chosen by the caller. float32 is what a
+## Snow Crystal Growth" (2005), as the post narry 0.1 has it, with the dtype chosen by the caller. float32 is what a
 ## Playdate's processor computes with; in float64 it is that post's crystal, bit for bit (check.nim).
-import nimarray
+import narry
 
 const rings = 12               ## how many times the weather changes on the way out
 
