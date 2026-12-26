@@ -40,7 +40,7 @@ def grown(name, dtype):
 
 lines = ["## What NumPy %s grows from the names below: written by numpy_crystals.py." % np.__version__,
          "type Expected* = tuple[name, dtype: string, steps, ice: int, water: float]", "const numpyCrystals*: seq[Expected] = @["]
-for name in ["nimarray", "Nim", "Nimony", "NumPy", "SciNim", "Pietro"]:
+for name in ["narry", "Nim", "Nimony", "NumPy", "SciNim", "Pietro"]:
     for dtype in ["float32", "float64"]:
         steps, ice, total, _ = grown(name, dtype)
         lines.append('  (name: "%s", dtype: "%s", steps: %d, ice: %d, water: %r),' % (name, dtype, steps, ice, total))
