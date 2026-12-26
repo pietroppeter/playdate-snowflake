@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:   # to run it again by hand, such as when a package has moved
 jobs:
   check:
     runs-on: ubuntu-latest
