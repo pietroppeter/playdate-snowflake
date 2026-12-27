@@ -53,7 +53,8 @@ nim c -r --skipParentCfg tests/check.nim
 
 ## Status
 
-It runs on a real Playdate. The step written with arrays took 402 ms there at first, and 120 ms after a repair of narry's
+It runs on a real Playdate: 8.2 ms a step on average over the 510 steps of the crystal *narry*, and 5 ms to paint it. The
+step written with arrays took 402 ms there at first, and 120 ms after a repair of narry's
 `float32` sums and with half the walks. That is why the console runs the loop.
 
 This is an independent project, not affiliated with Panic. MIT licence.
